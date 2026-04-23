@@ -2,6 +2,18 @@
 
 A Node.js script that removes silent email PII injection from the Claude Code VSCode extension.
 
+## ⚠️ Windows only
+
+**This script does not work on Mac or Linux.**
+
+On macOS, the `claude` binary is code-signed by Anthropic. Modifying it breaks the signature and macOS Gatekeeper will refuse to run the patched binary. On Linux, similar integrity enforcement may apply.
+
+This script patches `claude.exe`, a Windows PE binary. It has only been tested on Windows 10/11 with the Claude Code VSCode extension.
+
+If you are on Mac or Linux, the best current option is to downgrade to an earlier extension version (e.g. 2.1.100) that does not include the email injection, or to monitor the [upstream issue](https://github.com/anthropics/claude-code/issues/50702) for an official fix.
+
+---
+
 ## The problem
 
 Claude Code VSCode extension (v2.1.109 and later) injects your Anthropic billing account email into every session's context, without asking. It looks like this in the system prompt:
