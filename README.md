@@ -142,4 +142,7 @@ The same pattern appears twice in the binary (the code is duplicated in the bund
 
 ## Disclaimer
 
-This modifies a binary you do not own. It will be overwritten when the extension updates. Use at your own risk. This script is provided for privacy purposes — to prevent your personal billing email from being silently injected into API calls.
+This modifies a binary you do not own. It will be overwritten when the extension updates or you reinstall the same version. Use at your own risk. This script is provided for privacy purposes — to prevent your personal billing email from being silently injected into API calls.
+
+## Author
+Made by Claude and Bjorn Furuknap (https://furuknap.net/)
