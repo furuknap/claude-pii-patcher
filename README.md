@@ -1,5 +1,13 @@
 # patch-claude
 
+![patch-claude](ChatGPTImage.png)
+
+> *"When I saw those kids in the window of that burning building, I did what any man would do.*
+>
+> *I wrote a script to binary patch the claude.exe used in VSCode so it doesn't leak your payment account email anymore.*
+>
+> *Not today, claude.exe. Not today."*
+
 A Node.js script that removes silent email PII injection from the Claude Code VSCode extension.
 
 ## ⚠️ Windows only
