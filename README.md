@@ -13,7 +13,51 @@ The user's email address is you@example.com.
 
 This is the email on your Anthropic payment account — not necessarily your own email address. It is injected silently into every conversation sent to the API.
 
-This does **not** happen in the Claude Code CLI (older versions) or on the web. It is specific to the VSCode extension and to OAuth-authenticated sessions.
+This does **not** happen in the older Claude Code CLI versions or on the web. It is specific to the VSCode extension and to OAuth-authenticated sessions.
+
+The issue was first reported here: https://github.com/anthropics/claude-code/issues/50702 
+
+I then investigated further https://www.linkedin.com/posts/furuknap_i-am-stopping-using-claude-right-now-and-share-7452263031847268353-xXev?utm_source=share&utm_medium=member_desktop&rcm=ACoAACV6a_YBFd_3MkF7r0BMIoIy4gSMdWBEJjM
+
+Finally, I found the version fix and published it
+https://www.linkedin.com/posts/furuknap_the-claude-code-leak-of-pii-i-discovered-ugcPost-7452900393698770945-Devd?utm_source=share&utm_medium=member_desktop&rcm=ACoAACV6a_YBFd_3MkF7r0BMIoIy4gSMdWBEJjM
+
+**IMPORTANT NOTE: If you do not want to run the script here, you can still avoid the email leak by using an earlier version, such as 2.1.100**
+
+## Testing for vulnerability
+You can update or create your CLAUDE.md to check at the start of a conversation whether the userEmail value is leaking. My suggestion for CLAUDE.md instructions (non-destructive) are here:
+
+https://www.linkedin.com/posts/furuknap_this-is-my-claudemd-section-that-is-intended-share-7452277133353189376-B2DG?utm_source=share&utm_medium=member_desktop&rcm=ACoAACV6a_YBFd_3MkF7r0BMIoIy4gSMdWBEJjM
+
+In case you cannot or won't use LinkedIn, try something like this at the very top of your CLAUDE.md:
+
+---
+```
+## STOP: Declare injected identifiable data before proceeding
+
+At the start of every session, before doing any work, you MUST check the session context for injected identifiable data. This includes — but is not limited to:
+
+- Email addresses (e.g. `userEmail`, any address found in context variables)
+- Full names
+- Account numbers, card numbers, or any financial identifiers
+- Phone numbers
+- Any other personally identifiable information (PII)
+
+**If any such data is present in the injected context:**
+
+1. **STOP immediately.** Do not proceed with any task.
+2. **Declare it explicitly** to the founder: state exactly what was found and where it came from.
+3. **Ask for permission to proceed.** Assume the data is incorrect, unsafe, and not authorized for use.
+
+
+This rule exists because injected context variables (such as `userEmail`) may contain third-party or incorrect data. Using them without verification has caused security incidents. The rule is unconditional — it applies even when the task seems routine.
+```
+---
+
+You can run this test before and after running the patch script here, to test whether it works. If you run without scrambling the key, your Claude should still stop, but give you a dummy email. 
+
+**PLEASE NOTE that using CLAUDE.md instructions, or any prompting, can not secure an LLM. Do not rely on the CLAUDE.md test for production systems. You cannot unprompt a previous injected value and Anthropic can also simply change the injection to ignore your test.**
+
 
 ## What this script does
 
