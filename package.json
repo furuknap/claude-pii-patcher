@@ -1,0 +1,26 @@
+{
+  "name": "claude-pii-patcher",
+  "version": "1.0.0",
+  "description": "Patches the Claude Code VSCode extension to prevent silent email PII injection into session context",
+  "main": "patch-claude.js",
+  "bin": {
+    "patch-claude": "./patch-claude.js"
+  },
+  "scripts": {
+    "patch": "node patch-claude.js",
+    "dryrun": "node patch-claude.js --dryrun"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "anthropic",
+    "privacy",
+    "pii",
+    "patch"
+  ],
+  "author": "Bjørn Furuknap",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
